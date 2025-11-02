@@ -12,7 +12,7 @@ function useFetchMovies() {
         const data = await fetchMovies();
         setMovies(data);
         setLoading(false);
-      } catch (err) {
+      } catch {
         setError('Failed to fetch movies');
         setLoading(false);
       }

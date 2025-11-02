@@ -1,11 +1,11 @@
-import axios from 'axios';
-
 export const fetchMovies = async () => {
-  const response = await axios.get('https://api.tvmaze.com/shows');
-  return response.data;
+  const response = await fetch('https://api.tvmaze.com/shows');
+  const data = await response.json(); // ✅ parse JSON
+  return data; // this is the array of movies
 };
 
 export const fetchMovieById = async (id) => {
-  const response = await axios.get(`https://api.tvmaze.com/shows/${id}`);
-  return response.data;
+  const response = await fetch(`https://api.tvmaze.com/shows/${id}`);
+  const data = await response.json(); // ✅ parse JSON
+  return data; // this is a single movie object
 };

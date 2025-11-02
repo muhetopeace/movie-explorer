@@ -2,12 +2,21 @@ import { useState, useEffect } from 'react';
 
 function useFavorites() {
   const [favorites, setFavorites] = useState(() => {
-    const saved = localStorage.getItem('favorites');
-    return saved ? JSON.parse(saved) : [];
+    try {
+      const saved = localStorage.getItem('favorites');
+      return saved ? JSON.parse(saved) : [];
+    } catch (err) {
+      console.error('Error reading favorites from localStorage:', err);
+      return [];
+    }
   });
 
   useEffect(() => {
-    localStorage.setItem('favorites', JSON.stringify(favorites));
+    try {
+      localStorage.setItem('favorites', JSON.stringify(favorites));
+    } catch (err) {
+      console.error('Error saving favorites:', err);
+    }
   }, [favorites]);
 
   const addFavorite = (movie) => {
@@ -23,7 +32,12 @@ function useFavorites() {
     setFavorites((prev) => prev.filter((fav) => fav.id !== movieId));
   };
 
-  return { favorites, addFavorite, removeFavorite };
+  const isFavorite = (movieId) => {
+    return favorites.some((fav) => fav.id === movieId);
+  };
+
+  // ✅ return all four
+  return { favorites, addFavorite, removeFavorite, isFavorite };
 }
 
 export default useFavorites;

@@ -14,7 +14,7 @@ function MovieDetails() {
         const data = await fetchMovieById(id);
         setMovie(data);
         setLoading(false);
- } catch (err) {
+      } catch {
         setError('Failed to fetch movie details');
         setLoading(false);
       }
@@ -28,7 +28,10 @@ function MovieDetails() {
   return (
     <div className="movie-details">
       <h2>{movie.name}</h2>
-      <img src={movie.image?.original || 'placeholder.jpg'} alt={movie.name} />
+      <img
+        src={movie.image?.original || 'placeholder.jpg'}
+        alt={movie.name}
+      />
       <p>{movie.summary}</p>
       <p><strong>Genres:</strong> {movie.genres.join(', ')}</p>
       <p><strong>Rating:</strong> {movie.rating.average || 'N/A'}</p>
